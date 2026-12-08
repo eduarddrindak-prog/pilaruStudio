@@ -108,14 +108,18 @@ export class Renderer {
     context.fillRect(0, this.height - 1, this.width, 1);
   }
 
-  renderWorld(camera, bodies) {
+  renderWorld(camera, entities) {
     const { context } = this;
 
     context.save();
     camera.applyToContext(context, this.width, this.height);
 
-    for (const body of bodies) {
-      this.drawCircle(body.x, body.y, body.radius, body.style);
+    for (const entity of entities) {
+      this.drawCircle(entity.x, entity.y, entity.radius, {
+        fill: entity.color,
+        stroke: entity.outlineColor,
+        lineWidth: entity.outlineWidth,
+      });
     }
 
     context.restore();
@@ -123,6 +127,6 @@ export class Renderer {
 
   render(state) {
     this.renderBackground();
-    this.renderWorld(state.camera, state.testBodies);
+    this.renderWorld(state.camera, state.entities);
   }
 }

@@ -11,6 +11,9 @@ export class Camera {
     this.minZoom = minZoom;
     this.maxZoom = maxZoom;
     this.zoom = this.clampZoom(zoom);
+    this.defaultX = this.x;
+    this.defaultY = this.y;
+    this.defaultZoom = this.zoom;
   }
 
   clampZoom(zoom) {
@@ -22,9 +25,9 @@ export class Camera {
   }
 
   reset() {
-    this.x = 0;
-    this.y = 0;
-    this.zoom = 1;
+    this.x = this.defaultX;
+    this.y = this.defaultY;
+    this.zoom = this.defaultZoom;
   }
 
   worldToScreen(worldX, worldY, canvasWidth, canvasHeight) {

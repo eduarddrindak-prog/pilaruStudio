@@ -1,4 +1,8 @@
 import { Camera } from "./rendering/camera.js";
+import { Asteroid } from "./entities/asteroid.js";
+import { Planet } from "./entities/planet.js";
+import { Player } from "./entities/player.js";
+import { EntityManager } from "./world/entityManager.js";
 
 const FIXED_TIMESTEP = 1 / 60;
 const MAX_FRAME_DELTA = 0.25;
@@ -10,29 +14,12 @@ export class Game {
     this.running = false;
     this.lastTimestamp = 0;
     this.accumulator = 0;
+    this.entityManager = new EntityManager();
+    this.player = this.createTestScene();
     this.state = {
       elapsed: 0,
-      camera: new Camera(),
-      testBodies: [
-        {
-          x: 0,
-          y: 0,
-          radius: 30,
-          style: { fill: "#9ba6b7", stroke: "#e2e8f4", lineWidth: 1.5 },
-        },
-        {
-          x: 150,
-          y: 100,
-          radius: 15,
-          style: { fill: "#e89a45", stroke: "#ffd59b", lineWidth: 1.5 },
-        },
-        {
-          x: -200,
-          y: 50,
-          radius: 50,
-          style: { fill: "#4e86d9", stroke: "#b9d6ff", lineWidth: 2 },
-        },
-      ],
+      camera: new Camera({ zoom: 0.7 }),
+      entities: this.entityManager.getEntities(),
     };
     this.cameraInput = { up: false, down: false, left: false, right: false };
 
@@ -40,6 +27,76 @@ export class Game {
     this.handleKeyDown = this.handleKeyDown.bind(this);
     this.handleKeyUp = this.handleKeyUp.bind(this);
     this.handleWheel = this.handleWheel.bind(this);
+  }
+
+  createTestScene() {
+    const player = this.entityManager.addEntity(new Player({
+      name: "Player asteroid",
+      x: 0,
+      y: 0,
+    }));
+
+    this.entityManager.addEntity(new Asteroid({
+      name: "Asteroid A",
+      x: 100,
+      y: 50,
+      mass: 50,
+      radius: 7,
+      color: "#919aa4",
+    }));
+
+    this.entityManager.addEntity(new Asteroid({
+      name: "Asteroid B",
+      x: -120,
+      y: -70,
+      mass: 150,
+      radius: 12,
+      color: "#9a7359",
+    }));
+
+    this.entityManager.addEntity(new Planet({
+      name: "Planet A",
+      x: 200,
+      y: 80,
+      mass: 50000,
+      radius: 40,
+      color: "#4e86d9",
+    }));
+
+    this.entityManager.addEntity(new Planet({
+      name: "Planet B",
+      x: -210,
+      y: 120,
+      mass: 100000,
+      radius: 55,
+      color: "#e8994b",
+    }));
+
+    return player;
+  }
+
+  setDebugElement(element) {
+    this.debugElement = element;
+    this.updateDebugDisplay();
+  }
+
+  updateDebugDisplay() {
+    if (!this.debugElement || !this.player) return;
+
+    const asteroidCount = this.entityManager.getEntitiesByType("asteroid").length;
+    const planetCount = this.entityManager.getEntitiesByType("planet").length;
+
+    this.debugElement.textContent = [
+      "DEV · ENTITY SYSTEM",
+      `ENTITIES  ${this.state.entities.length}`,
+      `ASTEROIDS ${asteroidCount}`,
+      `PLANETS   ${planetCount}`,
+      `PLAYER    ${this.player.id}`,
+      `POS       ${this.player.x.toFixed(1)}, ${this.player.y.toFixed(1)}`,
+      `MASS      ${this.player.mass.toFixed(2)}`,
+      `RADIUS    ${this.player.radius.toFixed(2)}`,
+      `DENSITY   ${this.player.density.toFixed(4)}`,
+    ].join("\n");
   }
 
   attachTestingControls(canvas) {
@@ -142,6 +199,7 @@ export class Game {
 
   update(deltaTime) {
     this.state.elapsed += deltaTime;
+    this.entityManager.update(deltaTime);
 
     const horizontal = Number(this.cameraInput.right) - Number(this.cameraInput.left);
     const vertical = Number(this.cameraInput.down) - Number(this.cameraInput.up);
