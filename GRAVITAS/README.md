@@ -50,7 +50,20 @@ entityManager.addEntity(asteroid);
 entityManager.addEntity(planet);
 ```
 
-The screen-space development panel lists scene counts plus the stationary player entity's ID, world coordinates, mass, radius and density.
+The screen-space development panel lists scene counts plus the player entity's ID, world coordinates, velocity, speed, mass, radius and density.
+
+## Phase 4 — Movement & Inertia
+
+Phase 4 adds acceleration-based player movement without gravity, drag or collisions:
+
+- `js/input/keyboard.js` tracks WASD, supports simultaneous keys, normalizes diagonal input and clears stuck keys on blur or hidden-tab changes.
+- `js/physics/movement.js` applies configurable acceleration (`180`) and total speed limit (`300`) to the player's existing `vx` and `vy` fields.
+- Movement uses semi-implicit Euler integration at the existing fixed `1 / 60` timestep:
+  - `v += acceleration × dt`
+  - `position += v × dt`
+- Releasing WASD applies zero acceleration and preserves the current velocity, so the player continues moving by inertia.
+- The camera follows the player smoothly while retaining the Phase 2 temporary arrow-key offset and mouse-wheel zoom controls.
+- The development panel now shows position, velocity, speed, acceleration and normalized input direction alongside entity data.
 
 ## Run locally
 

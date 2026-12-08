@@ -14,5 +14,15 @@ export class Player extends Asteroid {
     this.type = "player";
     this.name = options.name ?? "Player asteroid";
     this.isPlayer = true;
+    this.acceleration = options.acceleration ?? 180;
+    this.maxSpeed = options.maxSpeed ?? 300;
+
+    if (!Number.isFinite(this.acceleration) || this.acceleration <= 0) {
+      throw new TypeError("Player acceleration must be a positive finite number.");
+    }
+
+    if (!Number.isFinite(this.maxSpeed) || this.maxSpeed <= 0) {
+      throw new TypeError("Player maxSpeed must be a positive finite number.");
+    }
   }
 }

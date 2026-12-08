@@ -30,6 +30,13 @@ export class Camera {
     this.zoom = this.defaultZoom;
   }
 
+  follow(targetX, targetY, smoothing = 8, deltaTime = 1 / 60) {
+    const followStrength = 1 - Math.exp(-smoothing * deltaTime);
+
+    this.x += (targetX - this.x) * followStrength;
+    this.y += (targetY - this.y) * followStrength;
+  }
+
   worldToScreen(worldX, worldY, canvasWidth, canvasHeight) {
     return {
       x: (worldX - this.x) * this.zoom + canvasWidth / 2,
