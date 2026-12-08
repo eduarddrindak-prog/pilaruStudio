@@ -14,15 +14,22 @@ export class Renderer {
   constructor(canvas) {
     this.canvas = canvas;
     this.context = canvas.getContext("2d", { alpha: false });
+    this.width = LOGICAL_WIDTH;
+    this.height = LOGICAL_HEIGHT;
     this.stars = this.createStarField(180, 7301);
+    this.nebula = null;
 
     this.resize();
   }
 
   resize() {
-    this.canvas.width = LOGICAL_WIDTH;
-    this.canvas.height = LOGICAL_HEIGHT;
+    this.canvas.width = this.width;
+    this.canvas.height = this.height;
     this.context.imageSmoothingEnabled = false;
+    this.nebula = this.context.createRadialGradient(330, 76, 8, 330, 76, 190);
+    this.nebula.addColorStop(0, "rgba(42, 91, 178, 0.18)");
+    this.nebula.addColorStop(0.55, "rgba(24, 55, 111, 0.07)");
+    this.nebula.addColorStop(1, "rgba(5, 8, 20, 0)");
   }
 
   createStarField(count, seed) {
@@ -32,35 +39,90 @@ export class Renderer {
       x: Math.floor(random() * LOGICAL_WIDTH),
       y: Math.floor(random() * LOGICAL_HEIGHT),
       size: random() > 0.9 ? 2 : 1,
-      intensity: 0.35 + random() * 0.65,
-      phase: random() * Math.PI * 2,
-      speed: 0.6 + random() * 1.4,
+      brightness: 0.35 + random() * 0.65,
+      color: random() > 0.88 ? "#b9ccff" : "#e4efff",
     }));
   }
 
-  render(state) {
+  getCanvasPoint(event) {
+    const bounds = this.canvas.getBoundingClientRect();
+
+    return {
+      x: ((event.clientX - bounds.left) / bounds.width) * this.width,
+      y: ((event.clientY - bounds.top) / bounds.height) * this.height,
+    };
+  }
+
+  worldToScreen(camera, worldX, worldY) {
+    return camera.worldToScreen(worldX, worldY, this.width, this.height);
+  }
+
+  screenToWorld(camera, screenX, screenY) {
+    return camera.screenToWorld(screenX, screenY, this.width, this.height);
+  }
+
+  drawCircle(x, y, radius, {
+    fill = "#ffffff",
+    stroke = null,
+    lineWidth = 1,
+  } = {}) {
+    if (!Number.isFinite(x) || !Number.isFinite(y) || !Number.isFinite(radius) || radius <= 0) {
+      return;
+    }
+
     const { context } = this;
-    const time = state.elapsed;
+
+    context.beginPath();
+    context.arc(x, y, radius, 0, Math.PI * 2);
+
+    if (fill) {
+      context.fillStyle = fill;
+      context.fill();
+    }
+
+    if (stroke && Number.isFinite(lineWidth) && lineWidth > 0) {
+      context.strokeStyle = stroke;
+      context.lineWidth = lineWidth;
+      context.stroke();
+    }
+  }
+
+  renderBackground() {
+    const { context } = this;
 
     context.fillStyle = "#050814";
-    context.fillRect(0, 0, LOGICAL_WIDTH, LOGICAL_HEIGHT);
+    context.fillRect(0, 0, this.width, this.height);
 
-    const nebula = context.createRadialGradient(330, 76, 8, 330, 76, 190);
-    nebula.addColorStop(0, "rgba(42, 91, 178, 0.18)");
-    nebula.addColorStop(0.55, "rgba(24, 55, 111, 0.07)");
-    nebula.addColorStop(1, "rgba(5, 8, 20, 0)");
-    context.fillStyle = nebula;
-    context.fillRect(0, 0, LOGICAL_WIDTH, LOGICAL_HEIGHT);
+    context.fillStyle = this.nebula;
+    context.fillRect(0, 0, this.width, this.height);
 
     for (const star of this.stars) {
-      const flicker = 0.78 + Math.sin(time * star.speed + star.phase) * 0.22;
-      const alpha = Math.max(0, Math.min(1, star.intensity * flicker));
-
-      context.fillStyle = `rgba(218, 234, 255, ${alpha})`;
+      context.globalAlpha = star.brightness;
+      context.fillStyle = star.color;
       context.fillRect(star.x, star.y, star.size, star.size);
     }
 
+    context.globalAlpha = 1;
+
     context.fillStyle = "rgba(103, 158, 255, 0.13)";
-    context.fillRect(0, LOGICAL_HEIGHT - 1, LOGICAL_WIDTH, 1);
+    context.fillRect(0, this.height - 1, this.width, 1);
+  }
+
+  renderWorld(camera, bodies) {
+    const { context } = this;
+
+    context.save();
+    camera.applyToContext(context, this.width, this.height);
+
+    for (const body of bodies) {
+      this.drawCircle(body.x, body.y, body.radius, body.style);
+    }
+
+    context.restore();
+  }
+
+  render(state) {
+    this.renderBackground();
+    this.renderWorld(state.camera, state.testBodies);
   }
 }

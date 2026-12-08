@@ -13,4 +13,5 @@ const game = new Game(renderer);
 window.addEventListener("resize", () => renderer.resize());
 window.addEventListener("beforeunload", () => game.stop());
 
+game.attachTestingControls(canvas);
 game.start();
