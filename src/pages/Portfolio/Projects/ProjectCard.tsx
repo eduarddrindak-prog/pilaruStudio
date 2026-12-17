@@ -13,6 +13,7 @@ const visualClasses = {
   lenoir: "bg-[#eee5d7] text-[#2f2924]",
   martin: "bg-[#f5f3ec] text-[#30332e]",
   fournil: "bg-[#f6f0e6] text-[#35251f]",
+  "petite-manis": "bg-[#f7f1e9] text-[#30251f]",
 };
 
 export default function ProjectCard({
@@ -59,6 +60,12 @@ export default function ProjectCard({
                   <div className="text-[9px] uppercase tracking-[0.22em] opacity-60">Le Fournil de Mouffetard</div>
                   <div className="mt-5 font-serif text-3xl tracking-tight">Le goût des bonnes choses.</div>
                   <div className="mt-4 h-px bg-[#752f35]/30" />
+                </div>
+              ) : project.id === "petite-manis" ? (
+                <div className="absolute inset-x-8 top-1/2 -translate-y-1/2 border border-[#68765a]/30 bg-[#f7f1e9] p-5 text-[#68765a]">
+                  <div className="text-[9px] uppercase tracking-[0.22em] opacity-70">Paris · Indonésie</div>
+                  <div className="mt-5 font-serif text-3xl tracking-tight text-[#30251f]">La Petite Manis.</div>
+                  <div className="mt-4 h-px bg-[#c58a50]/60" />
                 </div>
               ) : (
                 <div className="absolute inset-x-8 top-1/2 -translate-y-1/2 rounded-2xl border border-current/15 bg-white/35 p-5">

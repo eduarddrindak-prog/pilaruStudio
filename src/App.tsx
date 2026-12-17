@@ -11,6 +11,7 @@ import Contact from "@/pages/Contact";
 import Privacy from "@/pages/Privacy";
 import Legal from "@/pages/Legal";
 import Fournil from "@/pages/Fournil";
+import PetiteManis from "@/pages/PetiteManis";
 
 import VantaLayout from "@/projects/Vanta/layouts/VantaLayout";
 import VantaHome from "@/projects/Vanta/pages/Home/Home";
@@ -160,6 +161,10 @@ function App() {
       {/* Le Fournil de Mouffetard */}
 
       <Route path="/fournil" element={<Fournil />} />
+
+      {/* La Petite Manis */}
+
+      <Route path="/la-petite-manis" element={<PetiteManis />} />
 
       <Route
         path="/martin"

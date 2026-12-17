@@ -3,18 +3,29 @@ import vantaImage from "@/assets/portfolio/vanta-dashboard.jpg";
 import lenoirImage from "@/projects/Lenoir/assets/maison-lenoir-hero.jpg";
 
 export type PortfolioProject = {
-  id: "vanta" | "lenoir" | "martin" | "fournil";
+  id: "vanta" | "lenoir" | "martin" | "fournil" | "petite-manis";
   category: string;
   title: string;
   description: string;
   href: string;
   status: string;
-  visual: "vanta" | "lenoir" | "martin" | "fournil";
+  visual: "vanta" | "lenoir" | "martin" | "fournil" | "petite-manis";
   image?: string;
   highlights: string[];
 };
 
 export const portfolioProjects: PortfolioProject[] = [
+  {
+    id: "petite-manis",
+    category: "French-Indonesian pâtisserie",
+    title: "La Petite Manis",
+    description:
+      "A refined Parisian pâtisserie concept where French technique meets Indonesian flavours in a warm editorial experience.",
+    href: "/la-petite-manis",
+    status: "Concept project",
+    visual: "petite-manis",
+    highlights: ["Cultural storytelling", "Editorial direction", "Local discovery"],
+  },
   {
     id: "fournil",
     category: "Artisan bakery",
