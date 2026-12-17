@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#050814" />
+    <meta
+      name="description"
+      content="GRAVITAS — a browser-based space sandbox prototype."
+    />
+    <title>GRAVITAS — v0.3</title>
+    <link rel="stylesheet" href="./css/style.css" />
+  </head>
+  <body>
+    <main class="game-shell" aria-label="GRAVITAS space simulation prototype">
+      <canvas id="game-canvas" aria-label="Pixel-art space background"></canvas>
+
+      <header class="game-title" aria-label="Game title">
+        <p>SPACE SANDBOX PROTOTYPE</p>
+        <h1>GRAVITAS</h1>
+        <span>v0.4 · PHASE 4</span>
+      </header>
+
+      <p class="game-status" aria-live="polite">WASD · MOVE &nbsp; ARROWS · CAMERA &nbsp; WHEEL · ZOOM &nbsp; R · RESET</p>
+      <aside class="debug-panel" id="debug-panel" aria-label="Development entity debug information"></aside>
+    </main>
+
+    <script type="module" src="./js/main.js"></script>
+  </body>
+</html>
