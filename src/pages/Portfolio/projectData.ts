@@ -3,18 +3,29 @@ import vantaImage from "@/assets/portfolio/vanta-dashboard.jpg";
 import lenoirImage from "@/projects/Lenoir/assets/maison-lenoir-hero.jpg";
 
 export type PortfolioProject = {
-  id: "vanta" | "lenoir" | "martin";
+  id: "vanta" | "lenoir" | "martin" | "fournil";
   category: string;
   title: string;
   description: string;
   href: string;
   status: string;
-  visual: "vanta" | "lenoir" | "martin";
+  visual: "vanta" | "lenoir" | "martin" | "fournil";
   image?: string;
   highlights: string[];
 };
 
 export const portfolioProjects: PortfolioProject[] = [
+  {
+    id: "fournil",
+    category: "Artisan bakery",
+    title: "Le Fournil de Mouffetard",
+    description:
+      "A complete French bakery concept with an editorial identity, product discovery and a warm neighbourhood experience.",
+    href: "/fournil",
+    status: "Concept project",
+    visual: "fournil",
+    highlights: ["French editorial design", "Product discovery", "Local experience"],
+  },
   {
     id: "vanta",
     category: "AI infrastructure",

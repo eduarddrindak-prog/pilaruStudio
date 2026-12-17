@@ -10,6 +10,7 @@ import FAQ from "@/pages/FAQ";
 import Contact from "@/pages/Contact";
 import Privacy from "@/pages/Privacy";
 import Legal from "@/pages/Legal";
+import Fournil from "@/pages/Fournil";
 
 import VantaLayout from "@/projects/Vanta/layouts/VantaLayout";
 import VantaHome from "@/projects/Vanta/pages/Home/Home";
@@ -155,6 +156,10 @@ function App() {
       />
 
       {/* Atelier Martin */}
+
+      {/* Le Fournil de Mouffetard */}
+
+      <Route path="/fournil" element={<Fournil />} />
 
       <Route
         path="/martin"
